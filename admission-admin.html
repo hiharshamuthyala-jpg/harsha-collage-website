@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admission Approval | HARSHA MUTHYALA College</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f7fb;
+    color: #263b50;
+    line-height: 1.6;
+}
+
+header {
+    background: #176b9b;
+    color: white;
+    padding: 28px 15px;
+    text-align: center;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.notice {
+    background: #fff3cd;
+    color: #705500;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: white;
+    padding: 18px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.stat h2 {
+    color: #176b9b;
+    font-size: 27px;
+}
+
+.stat p {
+    color: #64788a;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.panel h2 {
+    color: #176b9b;
+    margin-bottom: 18px;
+}
+
+.application {
+    border: 1px solid #dce7ef;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 17px;
+    overflow-wrap: anywhere;
+}
+
+.application h3 {
+    color: #176b9b;
+    margin-bottom: 12px;
+}
+
+.application p {
+    margin: 6px 0;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.pending {
+    background: #fff1c2;
+    color: #8a6500;
+}
+
+.approved {
+    background: #dff5e8;
+    color: #167342;
+}
+
+.rejected {
+    background: #fde5e3;
+    color: #b42318;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+button {
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.approve {
+    background: #198754;
+    color: white;
+}
+
+.reject {
+    background: #dc3545;
+    color: white;
+}
+
+.credentials {
+    background: #e7f4fb;
+    border: 1px solid #b8dced;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.credentials h4 {
+    color: #176b9b;
+    margin-bottom: 8px;
+}
+
+.empty {
+    text-align: center;
+    color: #718096;
+    padding: 25px 5px;
+}
+
+.back {
+    display: block;
+    width: fit-content;
+    margin: 28px auto;
+    padding: 12px 22px;
+    background: #176b9b;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+footer {
+    background: #123e5c;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Admission Approval Dashboard</h1>
+    <p>HARSHA MUTHYALA Intermediate College</p>
+    <p>Teacher Administration</p>
+</header>
+
+<div class="container">
+
+    <div class="notice">
+        DEMO VERSION: This dashboard uses browser storage.
+        Do not use real student information or real passwords here.
+        A secure teacher login and server database are required before
+        public use.
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <h2 id="total">0</h2>
+            <p>Total Applications</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="pending">0</h2>
+            <p>Pending</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="approved">0</h2>
+            <p>Approved</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="rejected">0</h2>
+            <p>Rejected</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Received Student Applications</h2>
+        <div id="applicationList">
+            <p class="empty">Loading applications...</p>
+        </div>
+    </div>
+
+    <a href="index.html" class="back">
+        ← Back to College Homepage
+    </a>
+
+</div>
+
+<footer>
+    <p>HARSHA MUTHYALA Intermediate College</p>
+    <p>Jaggasagar Village, Jagtial District, Telangana</p>
+    <p>Knowledge Is Our Strength</p>
+</footer>
+
+<script>
+const STORAGE_KEY = "harshaAdmissionApplications";
+
+function getApplications() {
+    try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(data) ? data : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveApplications(applications) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(applications));
+}
+
+function addText(parent, label, value) {
+    const p = document.createElement("p");
+    p.textContent = label + ": " + (value || "Not provided");
+    parent.appendChild(p);
+}
+
+function updateDashboard() {
+    const applications = getApplications();
+
+    const pendingCount = applications.filter(a => !a.status || a.status === "Pending").length;
+    const approvedCount = applications.filter(a => a.status === "Approved").length;
+    const rejectedCount = applications.filter(a => a.status === "Rejected").length;
+
+    document.getElementById("total").textContent = applications.length;
+    document.getElementById("pending").textContent = pendingCount;
+    document.getElementById("approved").textContent = approvedCount;
+    document.getElementById("rejected").textContent = rejectedCount;
+
+    const list = document.getElementById("applicationList");
+    list.innerHTML = "";
+
+    if (applications.length === 0) {
+        list.innerHTML =
+            '<p class="empty">No applications yet. Student applications will appear here.</p>';
+        return;
+    }
+
+    applications.forEach((app, index) => {
+        const card = document.createElement("div");
+        card.className = "application";
+
+        const heading = document.createElement("h3");
+        heading.textContent = app.name || "Unnamed Student";
+        card.appendChild(heading);
+
+        addText(card, "Application ID", app.applicationId);
+        addText(card, "Application Number", app.applicationNumber);
+        addText(card, "Father's Name", app.fatherName);
+        addText(card, "Selected Group", app.group);
+        addText(card, "Class / Year", app.year);
+
+        const status = document.createElement("span");
+        const currentStatus = app.status || "Pending";
+
+        status.className = "status " +
+            (currentStatus === "Approved" ? "approved" :
+             currentStatus === "Rejected" ? "rejected" : "pending");
+
+        status.textContent = currentStatus;
+        card.appendChild(status);
+
+        if (currentStatus === "Pending") {
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const approveButton = document.createElement("button");
+            approveButton.className = "approve";
+            approveButton.textContent = "Approve Admission";
+            approveButton.addEventListener("click", () => approveApplication(index));
+
+            const rejectButton = document.createElement("button");
+            rejectButton.className = "reject";
+            rejectButton.textContent = "Reject Application";
+            rejectButton.addEventListener("click", () => rejectApplication(index));
+
+            actions.appendChild(approveButton);
+            actions.appendChild(rejectButton);
+            card.appendChild(actions);
+        }
+
+        if (currentStatus === "Approved") {
+            const credentialBox = document.createElement("div");
+            credentialBox.className = "credentials";
+
+            const title = document.createElement("h4");
+            title.textContent = "Admission Credentials (Demo Only)";
+            credentialBox.appendChild(title);
+
+            addText(credentialBox, "Official Roll Number", app.rollNumber);
+            addText(credentialBox, "Student Password", app.studentPassword);
+
+            card.appendChild(credentialBox);
+        }
+
+        list.appendChild(card);
+    });
+}
+
+function approveApplication(index) {
+    const applications = getApplications();
+    const app = applications[index];
+
+    if (!app || app.status !== "Pending") return;
+
+    const rollNumber = prompt("Enter the official college roll number:");
+
+    if (rollNumber === null || !rollNumber.trim()) {
+        alert("Approval cancelled. A roll number is required.");
+        return;
+    }
+
+    const cleanRoll = rollNumber.trim();
+
+    const duplicate = applications.some((other, i) =>
+        i !== index &&
+        other.rollNumber &&
+        other.rollNumber.toLowerCase() === cleanRoll.toLowerCase()
+    );
+
+    if (duplicate) {
+        alert("This roll number is already assigned. Enter a different roll number.");
+        return;
+    }
+
+    const password = prompt("Create a temporary student password:");
+
+    if (password === null || password.trim().length < 6) {
+        alert("Approval cancelled. Use a password with at least 6 characters.");
+        return;
+    }
+
+    app.status = "Approved";
+    app.rollNumber = cleanRoll;
+    app.studentPassword = password.trim();
+
+    saveApplications(applications);
+    updateDashboard();
+
+    alert(
+        "Admission approved!\n\n" +
+        "Roll Number: " + app.rollNumber +
+        "\nPassword: " + app.studentPassword +
+        "\n\nGive these credentials privately to the student."
+    );
+}
+
+function rejectApplication(index) {
+    const applications = getApplications();
+    const app = applications[index];
+
+    if (!app || app.status !== "Pending") return;
+
+    if (!confirm("Do you want to reject this student's application?")) {
+        return;
+    }
+
+    app.status = "Rejected";
+    app.rollNumber = "";
+    app.studentPassword = "";
+
+    saveApplications(applications);
+    updateDashboard();
+
+    alert("Application rejected.");
+}
+
+updateDashboard();
+</script>
+
+</body>
+</html>

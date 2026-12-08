@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Campus | HARSHA MUTHYALA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f9fd;
+    color: #26394c;
+    line-height: 1.6;
+}
+
+header {
+    background: white;
+    padding: 22px 6%;
+    text-align: center;
+    border-bottom: 1px solid #e4edf5;
+}
+
+header h1 {
+    color: #1769aa;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #687d91;
+    margin-top: 5px;
+}
+
+.hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    padding: 65px 8%;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(8,42,72,.88), rgba(8,42,72,.25)),
+    url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=85");
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h2 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero a {
+    display: inline-block;
+    padding: 12px 25px;
+    background: white;
+    color: #1769aa;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.intro {
+    text-align: center;
+    padding: 55px 0 35px;
+}
+
+.intro h2 {
+    color: #1769aa;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    max-width: 780px;
+    margin: auto;
+    color: #687d91;
+}
+
+.section-title {
+    text-align: center;
+    color: #1769aa;
+    font-size: 28px;
+    margin: 40px 0 25px;
+}
+
+.campus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.campus-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(30,75,110,.09);
+    transition: .3s;
+}
+
+.campus-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(30,75,110,.16);
+}
+
+.campus-card img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    color: #1769aa;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    color: #687d91;
+    font-size: 14px;
+}
+
+.highlight {
+    background: #e5f3ff;
+    padding: 42px 25px;
+    border-radius: 18px;
+    margin: 50px 0;
+    text-align: center;
+}
+
+.highlight h2 {
+    color: #1769aa;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.highlight p {
+    max-width: 750px;
+    margin: auto;
+    color: #60778c;
+}
+
+.values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 30px 0 55px;
+}
+
+.value-card {
+    background: white;
+    padding: 25px 18px;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(30,75,110,.07);
+}
+
+.value-card .symbol {
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.value-card h3 {
+    color: #1769aa;
+    margin-bottom: 7px;
+}
+
+.value-card p {
+    color: #687d91;
+    font-size: 14px;
+}
+
+.note {
+    text-align: center;
+    color: #74869a;
+    font-size: 13px;
+    margin-bottom: 40px;
+}
+
+.contact-section {
+    background: #1769aa;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.contact-section h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.contact-section p {
+    margin-bottom: 20px;
+}
+
+.home-button {
+    display: inline-block;
+    background: white;
+    color: #1769aa;
+    padding: 12px 26px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.home-button:hover {
+    background: #dff1ff;
+    transform: scale(1.04);
+}
+
+footer {
+    background: #103d64;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .campus-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .values {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 50px 7%;
+    }
+
+    .hero h2 {
+        font-size: 34px;
+    }
+
+    .intro h2,
+    .section-title {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HARSHA MUTHYALA</h1>
+    <p>INTERMEDIATE COLLEGE | Knowledge Is Our Strength</p>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>Explore Our College Campus</h2>
+        <p>
+            A welcoming learning environment where
+            knowledge, curiosity and growth come together.
+        </p>
+        <a href="#campus">Explore Campus</a>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="intro">
+        <h2>WELCOME TO OUR CAMPUS</h2>
+        <p>
+            Our campus introduces the learning spaces
+            and facilities that support Intermediate students.
+            Explore classrooms, laboratories, library spaces
+            and areas for activities and recreation.
+        </p>
+    </section>
+
+    <h2 class="section-title" id="campus">
+        CAMPUS FACILITIES
+    </h2>
+
+    <section class="campus-grid">
+
+        <article class="campus-card">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=85"
+            alt="College building">
+            <div class="card-content">
+                <h3>College Building</h3>
+                <p>
+                    A welcoming college environment
+                    designed to support student learning.
+                </p>
+            </div>
+        </article>
+
+        <article class="campus-card">
+            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=85"
+            alt="Classroom">
+            <div class="card-content">
+                <h3>Modern Classrooms</h3>
+                <p>
+                    Learning spaces for lessons,
+                    discussions and classroom activities.
+                </p>
+            </div>
+        </article>
+
+        <article class="campus-card">
+            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=85"
+            alt="Science laboratory">
+            <div class="card-content">
+                <h3>Science Laboratories</h3>
+                <p>
+                    Practical learning spaces for
+                    Physics, Chemistry and Biology.
+                </p>
+            </div>
+        </article>
+
+        <article class="campus-card">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85"
+            alt="College library">
+            <div class="card-content">
+                <h3>Library</h3>
+                <p>
+                    A peaceful reading environment
+                    with books and learning resources.
+                </p>
+            </div>
+        </article>
+
+        <article class="campus-card">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85"
+            alt="Computer laboratory">
+            <div class="card-content">
+                <h3>Computer Laboratory</h3>
+                <p>
+                    A space for computer education,
+                    digital learning and technology practice.
+                </p>
+            </div>
+        </article>
+
+        <!-- SPORTS AND PLAYGROUND IMAGE -->
+        <article class="campus-card">
+            <img
+                src="https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=1200&q=90"
+                alt="Outdoor sports playground"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=90';"
+            >
+            <div class="card-content">
+                <h3>Sports & Playground</h3>
+                <p>
+                    Open spaces for outdoor games, sports,
+                    fitness activities and student recreation.
+                </p>
+            </div>
+        </article>
+
+        <article class="campus-card">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85"
+            alt="Green garden">
+            <div class="card-content">
+                <h3>Green Campus</h3>
+                <p>
+                    Green spaces that create a
+                    pleasant and refreshing atmosphere.
+                </p>
+            </div>
+        </article>
+
+        <article class="campus-card">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+            alt="Student activity space">
+            <div class="card-content">
+                <h3>Activity Spaces</h3>
+                <p>
+                    Areas for student interaction,
+                    group activities and events.
+                </p>
+            </div>
+        </article>
+
+    </section>
+
+    <section class="highlight">
+        <h2>LEARN • DISCOVER • ACHIEVE</h2>
+        <p>
+            A positive campus environment can encourage
+            students to explore new ideas, develop skills
+            and work towards their academic goals.
+        </p>
+    </section>
+
+    <h2 class="section-title">OUR CAMPUS VALUES</h2>
+
+    <section class="values">
+
+        <div class="value-card">
+            <div class="symbol">📚</div>
+            <h3>Quality Learning</h3>
+            <p>Encouraging curiosity and academic development.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="symbol">🌱</div>
+            <h3>Positive Environment</h3>
+            <p>Supporting a welcoming and respectful campus.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="symbol">🏆</div>
+            <h3>Student Growth</h3>
+            <p>Promoting learning, confidence and participation.</p>
+        </div>
+
+    </section>
+
+    <p class="note">
+        Note: The photographs are illustrative examples.
+        Replace them with actual college campus photographs
+        when available. Facilities shown should be confirmed
+        before being presented as actual college facilities.
+    </p>
+
+</main>
+
+<section class="contact-section">
+    <h2>HARSHA MUTHYALA INTERMEDIATE COLLEGE</h2>
+    <p>Knowledge Is Our Strength</p>
+
+    <a href="index.html" class="home-button">
+        ← Back to Homepage
+    </a>
+</section>
+
+<footer>
+    Jaggasagar Village, Jagtial District, Telangana, India.
+    <br>
+    © 2026 HARSHA MUTHYALA Intermediate College
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Admissions | HARSHA MUTHYALA College</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f7fb;
+    color: #263b50;
+    line-height: 1.6;
+}
+
+header {
+    background: #176b9b;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header p {
+    margin-top: 5px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.heading h2 {
+    color: #176b9b;
+    margin-bottom: 7px;
+}
+
+.group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.group-card {
+    background: white;
+    border: 2px solid #dceaf3;
+    border-radius: 12px;
+    padding: 22px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.group-card:hover,
+.group-card.selected {
+    border-color: #176b9b;
+    background: #e8f5fc;
+    transform: translateY(-3px);
+}
+
+.group-card h3 {
+    color: #176b9b;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.group-card p {
+    font-size: 13px;
+    color: #62778a;
+}
+
+.group-card button {
+    margin-top: 13px;
+    background: #176b9b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 15px;
+    cursor: pointer;
+}
+
+.panel {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px #00000010;
+}
+
+.panel h2 {
+    color: #176b9b;
+    margin-bottom: 15px;
+}
+
+.subjects {
+    background: #edf6fb;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.subjects p {
+    margin: 5px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid #dce5ec;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #e8f3fa;
+    color: #176b9b;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd9e3;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: 2px solid #9bd2ed;
+    border-color: #176b9b;
+}
+
+.apply-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: #176b9b;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.apply-button:hover {
+    background: #104e73;
+}
+
+.notice {
+    background: #fff3cd;
+    color: #705500;
+    padding: 13px;
+    border-radius: 8px;
+    margin: 18px 0;
+    font-size: 13px;
+}
+
+.success {
+    display: none;
+    background: #e1f5e8;
+    color: #176b3a;
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.success h2 {
+    color: #176b3a;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    color: #176b9b;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 28px;
+}
+
+footer {
+    background: #123e5c;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 35px;
+}
+
+@media(max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Online Student Admissions</h1>
+    <p>HARSHA MUTHYALA Intermediate College</p>
+    <p>Knowledge Is Our Strength</p>
+    <p>Admissions: December to July</p>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h2>Select Your Intermediate Group</h2>
+        <p>Tap on any group to view subjects, fees and admission details.</p>
+    </div>
+
+    <div class="group-grid">
+
+        <div class="group-card" data-group="MPC">
+            <h3>MPC</h3>
+            <p>Mathematics, Physics, Chemistry</p>
+            <button type="button">View Details</button>
+        </div>
+
+        <div class="group-card" data-group="BPC">
+            <h3>BPC</h3>
+            <p>Botany, Zoology, Physics, Chemistry</p>
+            <button type="button">View Details</button>
+        </div>
+
+        <div class="group-card" data-group="CEC">
+            <h3>CEC</h3>
+            <p>Civics, Economics, Commerce</p>
+            <button type="button">View Details</button>
+        </div>
+
+        <div class="group-card" data-group="HEC">
+            <h3>HEC</h3>
+            <p>History, Economics, Civics</p>
+            <button type="button">View Details</button>
+        </div>
+
+        <div class="group-card" data-group="MEC">
+            <h3>MEC</h3>
+            <p>Mathematics, Economics, Commerce</p>
+            <button type="button">View Details</button>
+        </div>
+
+    </div>
+
+    <div class="panel" id="groupDetails">
+
+        <h2 id="selectedGroupTitle"></h2>
+
+        <div class="subjects">
+            <strong>Subjects in this group:</strong>
+            <p id="selectedSubjects"></p>
+        </div>
+
+        <h3>Sample Fee Structure</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Year</th>
+                    <th>Sample Fee</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>First Year</td>
+                    <td id="firstYearFee"></td>
+                </tr>
+                <tr>
+                    <td>Second Year</td>
+                    <td id="secondYearFee"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="notice">
+            These are demonstration fees taken from the sample
+            fee structure. Confirm actual fees with the college.
+        </div>
+
+        <h2>Apply for Admission</h2>
+        <p>Please enter the student's details below.</p>
+
+        <form id="admissionForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="studentName">Student Full Name *</label>
+                    <input type="text" id="studentName"
+                           required placeholder="Enter student name">
+                </div>
+
+                <div class="field">
+                    <label for="fatherName">Father's Name *</label>
+                    <input type="text" id="fatherName"
+                           required placeholder="Enter father's name">
+                </div>
+
+                <div class="field">
+                    <label for="admissionYear">Select Year *</label>
+                    <select id="admissionYear" required>
+                        <option value="">Choose year</option>
+                        <option value="First Year">First Year</option>
+                        <option value="Second Year">Second Year</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="applicationNumber">Your Application Number *</label>
+                    <input type="text" id="applicationNumber"
+                           required inputmode="numeric"
+                           pattern="[0-9]+"
+                           placeholder="Enter any number of digits">
+                </div>
+
+            </div>
+
+            <div class="notice">
+                Enter a number of your choice for application
+                identification. The college will separately assign
+                your official roll number after approval.
+            </div>
+
+            <button type="submit" class="apply-button">
+                Submit Admission Application
+            </button>
+
+        </form>
+
+        <div class="success" id="successMessage">
+            <h2>Application Submitted!</h2>
+            <p>Your application has been received.</p>
+            <p><strong>Application ID:</strong> <span id="generatedId"></span></p>
+            <p><strong>Status:</strong> Pending Teacher Approval</p>
+            <p>The teacher will review your application and, if approved,
+            assign your official roll number and password.</p>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back">← Back to College Homepage</a>
+
+</div>
+
+<footer>
+    <p>HARSHA MUTHYALA Intermediate College</p>
+    <p>Jaggasagar Village, Jagtial District, Telangana</p>
+    <p>Knowledge Is Our Strength</p>
+</footer>
+
+<script>
+const groupInformation = {
+    MPC: {
+        subjects: "Mathematics, Physics and Chemistry",
+        firstFee: "₹30,000",
+        secondFee: "₹32,000"
+    },
+    BPC: {
+        subjects: "Botany, Zoology, Physics and Chemistry",
+        firstFee: "₹33,000",
+        secondFee: "₹35,000"
+    },
+    CEC: {
+        subjects: "Civics, Economics and Commerce",
+        firstFee: "₹24,000",
+        secondFee: "₹26,000"
+    },
+    HEC: {
+        subjects: "History, Economics and Civics",
+        firstFee: "₹23,000",
+        secondFee: "₹25,000"
+    },
+    MEC: {
+        subjects: "Mathematics, Economics and Commerce",
+        firstFee: "₹26,000",
+        secondFee: "₹28,000"
+    }
+};
+
+let selectedGroup = "";
+
+const cards = document.querySelectorAll(".group-card");
+const details = document.getElementById("groupDetails");
+
+cards.forEach(card => {
+    card.addEventListener("click", function() {
+        selectedGroup = this.dataset.group;
+
+        cards.forEach(item => item.classList.remove("selected"));
+        this.classList.add("selected");
+
+        const info = groupInformation[selectedGroup];
+
+        document.getElementById("selectedGroupTitle").textContent =
+            selectedGroup + " Group Details";
+
+        document.getElementById("selectedSubjects").textContent =
+            info.subjects;
+
+        document.getElementById("firstYearFee").textContent =
+            info.firstFee;
+
+        document.getElementById("secondYearFee").textContent =
+            info.secondFee;
+
+        details.style.display = "block";
+
+        document.getElementById("admissionForm").style.display = "block";
+        document.getElementById("successMessage").style.display = "none";
+
+        details.scrollIntoView({ behavior: "smooth" });
+    });
+});
+
+document.getElementById("admissionForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!selectedGroup) {
+        alert("Please select a group first.");
+        return;
+    }
+
+    const application = {
+        applicationId: "HM" + Date.now(),
+        applicationNumber: document.getElementById("applicationNumber").value.trim(),
+        name: document.getElementById("studentName").value.trim(),
+        fatherName: document.getElementById("fatherName").value.trim(),
+        group: selectedGroup,
+        year: document.getElementById("admissionYear").value,
+        status: "Pending",
+        rollNumber: "",
+        studentPassword: ""
+    };
+
+    let applications = [];
+
+    try {
+        applications = JSON.parse(
+            localStorage.getItem("harshaAdmissionApplications") || "[]"
+        );
+
+        if (!Array.isArray(applications)) {
+            applications = [];
+        }
+    } catch (error) {
+        applications = [];
+    }
+
+    applications.push(application);
+
+    localStorage.setItem(
+        "harshaAdmissionApplications",
+        JSON.stringify(applications)
+    );
+
+    document.getElementById("generatedId").textContent =
+        application.applicationId;
+
+    document.getElementById("admissionForm").style.display = "none";
+    document.getElementById("successMessage").style.display = "block";
+
+    window.scrollTo({ top: document.getElementById("successMessage").offsetTop, behavior: "smooth" });
+});
+</script>
+
+</body>
+</html>

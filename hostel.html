@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hostel Facilities | HARSHA MUTHYALA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f9fd;
+    color: #24364b;
+    line-height: 1.6;
+}
+
+header {
+    background: white;
+    padding: 22px 6%;
+    text-align: center;
+    border-bottom: 1px solid #e2edf5;
+}
+
+header h1 {
+    color: #1769aa;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #657b91;
+    margin-top: 5px;
+}
+
+.hero {
+    min-height: 360px;
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, rgba(8,43,76,.85), rgba(8,43,76,.25)),
+    url("https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=85");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h2 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.hero a {
+    display: inline-block;
+    background: #ffffff;
+    color: #1769aa;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.intro {
+    text-align: center;
+    padding: 55px 0 30px;
+}
+
+.intro h2 {
+    color: #1769aa;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    max-width: 750px;
+    margin: auto;
+    color: #64788c;
+}
+
+.section-title {
+    text-align: center;
+    color: #1769aa;
+    font-size: 27px;
+    margin: 45px 0 25px;
+}
+
+.facility-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding-bottom: 25px;
+}
+
+.facility-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(28,75,112,.09);
+    transition: .3s;
+}
+
+.facility-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(28,75,112,.15);
+}
+
+.facility-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    color: #1769aa;
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.card-content p {
+    color: #687b8d;
+    font-size: 14px;
+}
+
+.routine {
+    margin: 55px 0;
+    padding: 35px;
+    background: #e5f3ff;
+    border-radius: 18px;
+}
+
+.routine h2 {
+    text-align: center;
+    color: #1769aa;
+    margin-bottom: 25px;
+    font-size: 27px;
+}
+
+.routine-list {
+    max-width: 700px;
+    margin: auto;
+}
+
+.routine-item {
+    background: white;
+    margin: 12px 0;
+    padding: 14px 18px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.routine-item strong {
+    color: #1769aa;
+}
+
+.note {
+    text-align: center;
+    color: #718397;
+    font-size: 13px;
+    margin: 25px 0 45px;
+}
+
+.contact-section {
+    background: #1769aa;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.contact-section h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.contact-section p {
+    margin-bottom: 20px;
+}
+
+.home-button {
+    display: inline-block;
+    background: white;
+    color: #1769aa;
+    padding: 12px 26px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.home-button:hover {
+    background: #dff1ff;
+    transform: scale(1.04);
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #103d64;
+    color: white;
+    font-size: 14px;
+}
+
+@media (max-width: 850px) {
+    .facility-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h2 {
+        font-size: 35px;
+    }
+}
+
+@media (max-width: 550px) {
+    .facility-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 330px;
+        padding: 55px 7%;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .intro h2,
+    .section-title {
+        font-size: 24px;
+    }
+
+    .routine {
+        padding: 22px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HARSHA MUTHYALA</h1>
+    <p>INTERMEDIATE COLLEGE | Knowledge Is Our Strength</p>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>A Comfortable Place to Learn and Grow</h2>
+        <p>
+            Discover our hostel facilities, student spaces
+            and daily residential life.
+        </p>
+        <a href="#facilities">Explore Facilities</a>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="intro">
+        <h2>WELCOME TO OUR HOSTEL</h2>
+        <p>
+            A good hostel environment helps students learn,
+            develop independence and build friendships.
+            Explore the facilities planned for a comfortable
+            and supportive student experience.
+        </p>
+    </section>
+
+    <h2 class="section-title" id="facilities">
+        OUR HOSTEL FACILITIES
+    </h2>
+
+    <section class="facility-grid">
+
+        <article class="facility-card">
+            <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=80" alt="Student accommodation">
+            <div class="card-content">
+                <h3>Comfortable Accommodation</h3>
+                <p>
+                    Student accommodation with sleeping,
+                    storage and personal study spaces.
+                </p>
+            </div>
+        </article>
+
+        <article class="facility-card">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Dining area">
+            <div class="card-content">
+                <h3>Food & Dining</h3>
+                <p>
+                    A dining space for students with
+                    planned breakfast, lunch and dinner.
+                </p>
+            </div>
+        </article>
+
+        <article class="facility-card">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80" alt="Library and study space">
+            <div class="card-content">
+                <h3>Study & Reading Room</h3>
+                <p>
+                    A quiet environment for reading,
+                    homework and examination preparation.
+                </p>
+            </div>
+        </article>
+
+        <article class="facility-card">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80" alt="Staff support">
+            <div class="card-content">
+                <h3>Warden & Student Support</h3>
+                <p>
+                    A supportive residential environment
+                    with guidance and supervision.
+                </p>
+            </div>
+        </article>
+
+        <article class="facility-card">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80" alt="Sports and recreation">
+            <div class="card-content">
+                <h3>Sports & Recreation</h3>
+                <p>
+                    Time and space for physical activities,
+                    games and recreation.
+                </p>
+            </div>
+        </article>
+
+        <article class="facility-card">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="Common area">
+            <div class="card-content">
+                <h3>Common Areas</h3>
+                <p>
+                    Shared spaces where students can
+                    relax, communicate and spend time together.
+                </p>
+            </div>
+        </article>
+
+    </section>
+
+    <section class="routine">
+        <h2>DAILY HOSTEL ROUTINE</h2>
+
+        <div class="routine-list">
+
+            <div class="routine-item">
+                <strong>Morning</strong>
+                <span>Wake up & get ready</span>
+            </div>
+
+            <div class="routine-item">
+                <strong>Breakfast</strong>
+                <span>Morning meal</span>
+            </div>
+
+            <div class="routine-item">
+                <strong>College Hours</strong>
+                <span>Classes & learning</span>
+            </div>
+
+            <div class="routine-item">
+                <strong>Evening</strong>
+                <span>Refreshment & activities</span>
+            </div>
+
+            <div class="routine-item">
+                <strong>Study Time</strong>
+                <span>Homework & revision</span>
+            </div>
+
+            <div class="routine-item">
+                <strong>Night</strong>
+                <span>Dinner & rest</span>
+            </div>
+
+        </div>
+    </section>
+
+    <p class="note">
+        Note: This page presents sample hostel information.
+        Actual facilities, timings and arrangements should be confirmed by the college.
+    </p>
+
+</main>
+
+<section class="contact-section">
+    <h2>HARSHA MUTHYALA INTERMEDIATE COLLEGE</h2>
+    <p>Knowledge Is Our Strength</p>
+    <a class="home-button" href="index.html">
+        ← Back to Homepage
+    </a>
+</section>
+
+<footer>
+    Jaggasagar Village, Jagtial District, Telangana, India.
+    <br>
+    © 2026 HARSHA MUTHYALA Intermediate College
+</footer>
+
+</body>
+</html>
